@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Placement Drives Pipeline{% endblock %}
+{% block page_title %}Placement Drives Registry{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm mana-reveal">
+    <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Your Placement Drives</h5>
+        <a class="btn btn-arcane btn-sm" href="{{ url_for('company.conjure_drive') }}">Create Placement Drive</a>
+    </div>
+    <div class="card-body border-bottom">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-sm-4 col-md-3">
+                <label class="form-label mb-1">Filter by status</label>
+                <select class="form-select form-select-sm" name="status">
+                    <option value="" {% if not status_filter %}selected{% endif %}>All</option>
+                    {% for status in ['pending', 'approved', 'rejected', 'closed', 'disabled'] %}
+                        <option value="{{ status }}" {% if status_filter == status %}selected{% endif %}>{{ status|capitalize }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-sm btn-outline-primary">Apply</button>
+            </div>
+            <div class="col-auto">
+                <a href="{{ url_for('company.sorcerystack_drives') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for drive in drives %}
+                <tr>
+                    <td>{{ drive.title }}</td>
+                    <td>{{ drive.deadline }}</td>
+                    <td><span class="badge status-{{ drive.status }}">{{ drive.status|capitalize }}</span></td>
+                    <td class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('company.enchant_drive', drive_id=drive.id) }}">Edit</a>
+                        <form method="post" action="{{ url_for('company.seal_drive', drive_id=drive.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-sm btn-outline-warning">Close</button>
+                        </form>
+                        <form method="post" action="{{ url_for('company.banish_drive', drive_id=drive.id) }}" onsubmit="return confirm('Delete this drive?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" class="text-center text-muted">No drives available.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

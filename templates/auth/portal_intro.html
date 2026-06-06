@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Elderich Placement Portal{% endblock %}
+{% block page_title %}Placement Portal Access Gateway{% endblock %}
+{% block body_class %}auth-cyber-body auth-v2-body{% endblock %}
+{% block body_background %}{% include 'auth/_cyber_bg.html' %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center auth-wrap">
+    <div class="col-lg-7 col-md-9">
+        <div class="card auth-card shadow border-0 portal-intro-card">
+            <div class="card-body p-4 p-md-5 text-center">
+                
+                <h1 class="auth-heading mb-3">Elderich Placement Portal</h1>
+                <p class="text-light mb-2">
+                    Manage drives, applications, approvals, and profile workflows in one command center.
+                </p>
+                <p class="text-light opacity-75 mb-4">
+                    Students discover opportunities, companies manage recruitment drives, and admins orchestrate the entire pipeline.
+                </p>
+                <div class="d-grid gap-3 d-md-flex justify-content-md-center flex-wrap">
+                    <a class="btn btn-arcane px-4" href="{{ url_for('auth.arcane_login') }}">Sign In</a>
+                    <a class="btn btn-outline-secondary px-4" href="{{ url_for('auth.runic_register_student') }}">Create Student Account</a>
+                    <a class="btn btn-outline-secondary px-4" href="{{ url_for('auth.wizardworks_register_company') }}">Create Company Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

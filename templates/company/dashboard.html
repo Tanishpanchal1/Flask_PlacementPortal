@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Company Dashboard{% endblock %}
+{% block page_title %}Company Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mana-reveal">
+    <div class="col-md-4">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Company</div>
+            <div class="wizard-metric-value fs-5">{{ company.name }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Approval</div>
+            <div class="wizard-metric-value fs-5">{{ 'Approved' if company.approved else 'Pending' }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Total Placement Drives</div>
+            <div class="wizard-metric-value">{{ drives|length }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mt-3 mana-reveal">
+    <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Recent Placement Drives</h5>
+        <a class="btn btn-sm btn-arcane" href="{{ url_for('company.conjure_drive') }}">Create New Placement Drive</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Deadline</th>
+                    <th>Applicants</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for drive in drives %}
+                <tr>
+                    <td>{{ drive.title }}</td>
+                    <td><span class="badge status-{{ drive.status }}">{{ drive.status|capitalize }}</span></td>
+                    <td>{{ drive.deadline }}</td>
+                    <td>{{ applicants_count[drive.id] }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" class="text-center text-muted">No drives created yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,500 @@
+openapi: 3.0.3
+info:
+  title: Placement Portal API Design
+  version: 1.0.0
+  description: |
+    API design document for the Flask Placement Portal.
+    This app is server-rendered (Jinja templates), and many endpoints return HTML pages
+    and use form-urlencoded payloads for POST actions.
+servers:
+  - url: http://127.0.0.1:5000
+    description: Local development server
+
+tags:
+  - name: Core
+  - name: Auth
+  - name: Admin
+  - name: Company
+  - name: Student
+
+paths:
+  /:
+    get:
+      tags: [Core]
+      summary: Role-based entry route
+      description: Redirects to welcome page or role-specific dashboard.
+      responses:
+        '302':
+          description: Redirect to welcome/admin/company/student destination
+
+  /welcome:
+    get:
+      tags: [Auth]
+      summary: Landing page
+      description: Shows portal intro for guests.
+      responses:
+        '200':
+          description: HTML landing page
+
+  /login:
+    get:
+      tags: [Auth]
+      summary: Login page
+      responses:
+        '200':
+          description: HTML login form
+    post:
+      tags: [Auth]
+      summary: Authenticate user
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '302':
+          description: Redirect to role dashboard on success
+        '200':
+          description: HTML login page with error flash on failure
+
+  /logout:
+    get:
+      tags: [Auth]
+      summary: Logout current user
+      responses:
+        '302':
+          description: Redirect to login page
+
+  /register/student:
+    get:
+      tags: [Auth]
+      summary: Student registration page
+      responses:
+        '200':
+          description: HTML student registration form
+    post:
+      tags: [Auth]
+      summary: Register student account
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [username, password, name, dept]
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                name:
+                  type: string
+                dept:
+                  type: string
+      responses:
+        '302':
+          description: Redirect to login on success
+        '200':
+          description: HTML registration page with validation messages
+
+  /register/company:
+    get:
+      tags: [Auth]
+      summary: Company registration page
+      responses:
+        '200':
+          description: HTML company registration form
+    post:
+      tags: [Auth]
+      summary: Register company account (pending admin approval)
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [username, password, name]
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                name:
+                  type: string
+      responses:
+        '302':
+          description: Redirect to login on success
+        '200':
+          description: HTML registration page with validation messages
+
+  /admin/dashboard:
+    get:
+      tags: [Admin]
+      summary: Admin dashboard
+      responses:
+        '200':
+          description: HTML admin dashboard with counts
+
+  /admin/companies:
+    get:
+      tags: [Admin]
+      summary: List companies
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          description: Optional company name search
+      responses:
+        '200':
+          description: HTML companies listing
+
+  /admin/companies/{company_id}/approve:
+    post:
+      tags: [Admin]
+      summary: Approve company
+      parameters:
+        - $ref: '#/components/parameters/CompanyId'
+      responses:
+        '302':
+          description: Redirect back to companies list
+
+  /admin/companies/{company_id}/reject:
+    post:
+      tags: [Admin]
+      summary: Mark company as not approved
+      parameters:
+        - $ref: '#/components/parameters/CompanyId'
+      responses:
+        '302':
+          description: Redirect back to companies list
+
+  /admin/companies/{company_id}/blacklist:
+    post:
+      tags: [Admin]
+      summary: Toggle company blacklist status
+      parameters:
+        - $ref: '#/components/parameters/CompanyId'
+      responses:
+        '302':
+          description: Redirect back to companies list
+
+  /admin/students:
+    get:
+      tags: [Admin]
+      summary: List students
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          description: Optional student name or student id search
+      responses:
+        '200':
+          description: HTML students listing
+
+  /admin/students/{student_id}/blacklist:
+    post:
+      tags: [Admin]
+      summary: Toggle student blacklist status
+      parameters:
+        - $ref: '#/components/parameters/StudentId'
+      responses:
+        '302':
+          description: Redirect back to students list
+
+  /admin/drives:
+    get:
+      tags: [Admin]
+      summary: List drives
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          description: Optional title/company search
+      responses:
+        '200':
+          description: HTML drives listing
+
+  /admin/drives/{drive_id}/approve:
+    post:
+      tags: [Admin]
+      summary: Approve drive
+      parameters:
+        - $ref: '#/components/parameters/DriveId'
+      responses:
+        '302':
+          description: Redirect back to drives list
+
+  /admin/drives/{drive_id}/reject:
+    post:
+      tags: [Admin]
+      summary: Reject drive
+      parameters:
+        - $ref: '#/components/parameters/DriveId'
+      responses:
+        '302':
+          description: Redirect back to drives list
+
+  /admin/applications:
+    get:
+      tags: [Admin]
+      summary: List all applications
+      responses:
+        '200':
+          description: HTML applications listing
+
+  /company/dashboard:
+    get:
+      tags: [Company]
+      summary: Company dashboard
+      responses:
+        '200':
+          description: HTML company dashboard
+
+  /company/drives:
+    get:
+      tags: [Company]
+      summary: List company drives
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [pending, approved, rejected, closed, disabled]
+          description: Optional drive status filter
+      responses:
+        '200':
+          description: HTML company drives listing
+
+  /company/drives/create:
+    get:
+      tags: [Company]
+      summary: Create drive page
+      responses:
+        '200':
+          description: HTML create drive form
+    post:
+      tags: [Company]
+      summary: Create new drive
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [title, description, eligibility, deadline]
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                eligibility:
+                  type: string
+                deadline:
+                  type: string
+                  format: date
+      responses:
+        '302':
+          description: Redirect to company drives list
+        '200':
+          description: HTML form with validation messages
+
+  /company/drives/{drive_id}/edit:
+    get:
+      tags: [Company]
+      summary: Edit drive page
+      parameters:
+        - $ref: '#/components/parameters/DriveId'
+      responses:
+        '200':
+          description: HTML edit form
+    post:
+      tags: [Company]
+      summary: Update drive
+      parameters:
+        - $ref: '#/components/parameters/DriveId'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [title, description, eligibility, deadline]
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                eligibility:
+                  type: string
+                deadline:
+                  type: string
+                  format: date
+      responses:
+        '302':
+          description: Redirect to company drives list
+
+  /company/drives/{drive_id}/delete:
+    post:
+      tags: [Company]
+      summary: Delete drive
+      parameters:
+        - $ref: '#/components/parameters/DriveId'
+      responses:
+        '302':
+          description: Redirect to company drives list
+
+  /company/drives/{drive_id}/close:
+    post:
+      tags: [Company]
+      summary: Close drive
+      parameters:
+        - $ref: '#/components/parameters/DriveId'
+      responses:
+        '302':
+          description: Redirect to company drives list
+
+  /company/applications:
+    get:
+      tags: [Company]
+      summary: List applications received for company drives
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [Applied, Shortlisted, Rejected, Selected]
+          description: Optional application status filter
+      responses:
+        '200':
+          description: HTML applications listing
+
+  /company/applications/{application_id}/status:
+    post:
+      tags: [Company]
+      summary: Update application status
+      parameters:
+        - $ref: '#/components/parameters/ApplicationId'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [Applied, Shortlisted, Rejected, Selected]
+      responses:
+        '302':
+          description: Redirect to company applications list
+
+  /student/dashboard:
+    get:
+      tags: [Student]
+      summary: Student dashboard
+      responses:
+        '200':
+          description: HTML student dashboard
+
+  /student/profile:
+    get:
+      tags: [Student]
+      summary: Student profile page
+      responses:
+        '200':
+          description: HTML profile page
+    post:
+      tags: [Student]
+      summary: Update student profile and optional resume upload
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [name, dept]
+              properties:
+                name:
+                  type: string
+                dept:
+                  type: string
+                resume:
+                  type: string
+                  format: binary
+      responses:
+        '302':
+          description: Redirect to profile page
+        '200':
+          description: HTML profile page with validation messages
+
+  /student/apply/{drive_id}:
+    post:
+      tags: [Student]
+      summary: Apply to an approved open drive
+      parameters:
+        - $ref: '#/components/parameters/DriveId'
+      responses:
+        '302':
+          description: Redirect to student dashboard
+
+  /student/applications:
+    get:
+      tags: [Student]
+      summary: List student's application history
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [Applied, Shortlisted, Rejected, Selected]
+          description: Optional application status filter
+      responses:
+        '200':
+          description: HTML applications listing
+
+components:
+  parameters:
+    CompanyId:
+      name: company_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    StudentId:
+      name: student_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    DriveId:
+      name: drive_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    ApplicationId:
+      name: application_id
+      in: path
+      required: true
+      schema:
+        type: integer
+
+  securitySchemes:
+    sessionCookieAuth:
+      type: apiKey
+      in: cookie
+      name: session
+
+security:
+  - sessionCookieAuth: []

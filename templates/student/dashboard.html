@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block page_title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mana-reveal">
+    <div class="col-md-4">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Name</div>
+            <div class="wizard-metric-value fs-5">{{ student.name }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Department</div>
+            <div class="wizard-metric-value fs-5">{{ student.dept }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Applications</div>
+            <div class="wizard-metric-value">{{ applications|length }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mt-3 mana-reveal">
+    <div class="card-header bg-transparent">
+        <h5 class="mb-0">Open Approved Placement Drives</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0 align-middle table-hover">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Title</th>
+                    <th>Eligibility</th>
+                    <th>Deadline</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for drive in approved_drives %}
+                <tr>
+                    <td>{{ drive.company.name }}</td>
+                    <td>{{ drive.title }}</td>
+                    <td>{{ drive.eligibility }}</td>
+                    <td>{{ drive.deadline }}</td>
+                    <td>
+                        {% if drive.id in applied_drive_ids %}
+                            <span class="badge text-bg-secondary">Applied</span>
+                        {% else %}
+                            <form method="post" action="{{ url_for('student.cast_apply_drive', drive_id=drive.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-arcane">Apply</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="text-center text-muted">No approved drives available right now.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

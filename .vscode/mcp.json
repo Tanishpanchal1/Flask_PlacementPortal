@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "createos": {
+      "url": "https://api-createos.nodeops.network/mcp",
+      "type": "http",
+      "headers": {
+        "X-Api-Key": "skp_6NXUXyB414L63Fx4e3ol156N69p7871g_3990302807"
+      }
+    }
+  },
+  "inputs": []
+}

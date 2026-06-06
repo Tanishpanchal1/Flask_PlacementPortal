@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Placement Portal for institute recruitment management across admin, companies, and students.">
+    <meta name="keywords" content="Placement Portal, Placement Drives, Applications, Student Portal, Student, Company">
+    
+    
+    <title>{% block title %}Placement Portal{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }} ">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+
+{% block body_background %}{% endblock %}
+
+
+<div class="app-shell">
+    {% if current_user.is_authenticated %}
+
+
+    <aside class="sidebar" id="sidebar">
+        <div class="arcane-brand"><img src="../static/images/brand.png" alt="Placement Portal" align="center"></div>
+        <nav class="sidebar-nav">
+            {% if current_user.role == 'admin' %}
+                <a href="{{ url_for('admin.arcane_dashboard') }}">Admin</a>
+                <a href="{{ url_for('admin.wizardworks_companies') }}">Company Review</a>
+                <a href="{{ url_for('admin.runic_students') }}">Student Registry</a>
+                <a href="{{ url_for('admin.mystic_drives') }}">Placement Drives Review</a>
+                <a href="{{ url_for('admin.mana_applications') }}">Applications Ledger</a>
+
+
+
+            {% elif current_user.role == 'company' %}
+                <a href="{{ url_for('company.wizard_dashboard') }}">Company</a>
+                <a href="{{ url_for('company.sorcerystack_drives') }}">Placement Drives</a>
+                <a href="{{ url_for('company.conjure_drive') }}">Create Drive</a>
+                <a href="{{ url_for('company.mana_applications') }}">Applications</a>
+
+
+            {% else %}
+                <a href="{{ url_for('student.eldritch_dashboard') }}">Student Portal</a>
+                <a href="{{ url_for('student.enchanted_profile') }}">Student Profile</a>
+                <a href="{{ url_for('student.arcane_applications') }}">Applications</a>
+            {% endif %}
+        </nav>
+    </aside>
+
+
+    {% endif %}
+
+    <main class="content-area {% if not current_user.is_authenticated %}full-width{% endif %}">
+        <header class="eldritch-topbar">
+            {% if current_user.is_authenticated %}
+
+            <button class="btn btn-sm btn-outline-light d-md-none" id="runicSidebarToggle">Menu</button>
+            {% endif %}
+
+            <div class="eldritch-topbar-title">{% block page_title %}Student Portal{% endblock %}</div>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                {% if current_user.is_authenticated %}
+                    <span class="badge text-bg-light text-dark px-3 py-2">{{ current_user.role|capitalize }}</span>
+                    <a class="btn btn-sm btn-warning" href="{{ url_for('auth.arcane_logout') }}">Logout</a>
+                {% endif %}
+            </div>
+        </header>
+
+        
+        <section class="container-fluid py-4">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

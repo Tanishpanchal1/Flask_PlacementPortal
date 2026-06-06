@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Student Registration | Placement Portal{% endblock %}
+{% block page_title %}Student Registration{% endblock %}
+{% block body_class %}auth-cyber-body auth-v2-body{% endblock %}
+{% block body_background %}{% include 'auth/_cyber_bg.html' %}{% endblock %}
+{% block content %}
+<div class="auth-v2-stage auth-v2-single-stage">
+    <div class="auth-v2-heading">
+        <h1>Student Onboarding</h1>
+        <p>Create your profile and start applying to drives.</p>
+    </div>
+
+    <div class="auth-v2-single-card">
+        <form method="post" novalidate class="auth-v2-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h2>Create Student Account</h2>
+            <span>All fields are required</span>
+            <input type="text" name="username" placeholder="Username" required maxlength="80">
+            <input type="text" name="name" placeholder="Full Name" required maxlength="120">
+            <input type="text" name="dept" placeholder="Department" required maxlength="120">
+            <input type="password" name="password" placeholder="Password" required minlength="6">
+            <input type="text" name="number" placeholder="Phone Number" required maxlength="12">
+            
+            <button class="auth-v2-btn" type="submit">Create Account</button>
+            <div class="auth-v2-alt-links">
+                <a href="{{ url_for('auth.arcane_login') }}">Back to Login</a>
+                <a href="{{ url_for('auth.wizardworks_register_company') }}">Company Registration</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

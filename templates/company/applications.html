@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Applications{% endblock %}
+{% block page_title %}Applications{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm mana-reveal">
+
+
+    <div class="card-body">
+
+        <form method="get" class="row g-2 mb-3 align-items-end">
+
+
+            <div class="col-sm-5 col-md-3">
+
+                <label class="form-label mb-1">Status bucket</label>
+
+                <select class="form-select form-select-sm" name="status">
+
+                    <option value="" {% if not filter_value %}selected{% endif %}>All</option>
+
+
+                    {% for status in ['Applied', 'Shortlisted', 'Selected', 'Rejected'] %}
+                        <option value="{{ status }}" {% if filter_value == status %}selected{% endif %}>{{ status }}</option>
+                    {% endfor %}
+
+
+                </select>
+            </div>
+
+
+
+
+            <div class="col-auto">
+                <button class="btn btn-sm btn-outline-primary">Filter</button>
+            </div>
+
+
+            <div class="col-auto">
+                <a href="{{ url_for('company.mana_applications') }}" class="btn btn-sm btn-outline-secondary">Clear</a>
+            </div>
+
+
+        </form>
+
+
+        
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Department</th>
+                        <th>Placement Drive</th>
+                        <th>Status</th>
+                        <th>Applied On</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td>{{ app.student.name }}</td>
+                        <td>{{ app.student.dept }}</td>
+                        <td>{{ app.drive.title }}</td>
+                        <td><span class="badge text-bg-info">{{ app.status }}</span></td>
+                        <td>{{ app.date.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <form method="post" action="{{ url_for('company.transmute_application_status', application_id=app.id) }}" class="d-flex gap-2">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <select class="form-select form-select-sm" name="status" required>
+                                    {% for status in ['Applied', 'Shortlisted', 'Selected', 'Rejected'] %}
+                                        <option value="{{ status }}" {% if app.status == status %}selected{% endif %}>{{ status }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button class="btn btn-sm btn-arcane">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">No applications received.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

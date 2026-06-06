@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Placement Drives Registry{% endblock %}
+{% block page_title %}Placement Drives{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm mana-reveal">
+    <div class="card-body">
+        <form method="get" class="row g-2 mb-3">
+            <div class="col-md-6">
+                <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Search by drive title or company">
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-arcane" type="submit">Search</button>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Company</th>
+                        <th>Title</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for drive in drives %}
+                    <tr>
+                        <td>{{ drive.id }}</td>
+                        <td>{{ drive.company.name }}</td>
+                        <td>{{ drive.title }}</td>
+                        <td>{{ drive.deadline }}</td>
+                        <td><span class="badge status-{{ drive.status }}">{{ drive.status|capitalize }}</span></td>
+                        <td class="d-flex flex-wrap gap-2">
+                            <form method="post" action="{{ url_for('admin.approve_spellbound_drive', drive_id=drive.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-success">Approve</button>
+                            </form>
+                            <form method="post" action="{{ url_for('admin.reject_spellbound_drive', drive_id=drive.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-secondary">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">No drives found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

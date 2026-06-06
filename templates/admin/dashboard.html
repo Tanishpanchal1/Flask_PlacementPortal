@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mana-reveal">
+    <div class="col-6 col-lg-3">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Students</div>
+            <div class="wizard-metric-value">{{ stats.students }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Companies</div>
+            <div class="wizard-metric-value">{{ stats.companies }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Placement Drives</div>
+            <div class="wizard-metric-value">{{ stats.drives }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="wizard-metric-card">
+            <div class="wizard-metric-label">Applications</div>
+            <div class="wizard-metric-value">{{ stats.applications }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1 mana-reveal">
+    <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <h5>Pending Review Queue</h5>
+                <p class="mb-2">Pending Companies: <strong>{{ pending_companies }}</strong></p>
+                <p class="mb-0">Pending Placement Drives: <strong>{{ pending_drives }}</strong></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <h5>Student Portal Activity</h5>
+                <p class="mb-0">Approved and active Placement Drives: <strong>{{ stats.active_drives }}</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

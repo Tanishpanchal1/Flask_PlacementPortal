@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Sign In | Placement Portal{% endblock %}
+{% block page_title %}Auth Access{% endblock %}
+{% block body_class %}auth-cyber-body auth-v2-body{% endblock %}
+{% block body_background %}{% include 'auth/_cyber_bg.html' %}{% endblock %}
+{% block content %}
+<div class="auth-v2-stage">
+    <div class="auth-v2-heading">
+        <h1>Placement Portal Access Grid</h1>
+        <p>Sign in to continue, or create a student/company account from the neon control panel.</p>
+    </div>
+
+    <div class="auth-v2-container" id="authSwitchContainer">
+        <div class="auth-v2-form-container auth-v2-sign-up-container">
+            <div class="auth-v2-form auth-v2-form-static">
+                <h2>Create Account</h2>
+                <span>Choose the profile type for registration</span>
+                <a href="{{ url_for('auth.runic_register_student') }}" class="auth-v2-role-link">Register as Student</a>
+                <a href="{{ url_for('auth.wizardworks_register_company') }}" class="auth-v2-role-link">Register as Company</a>
+            </div>
+        </div>
+
+        <div class="auth-v2-form-container auth-v2-sign-in-container">
+            <form method="post" novalidate class="auth-v2-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <h2>Sign In</h2>
+                <span>Use your Placement Portal account credentials</span>
+                <input type="text" name="username" placeholder="Username" required maxlength="80">
+                <input type="password" name="password" placeholder="Password" required minlength="6">
+                <button type="submit" class="auth-v2-btn">Sign In</button>
+                <p class="auth-v2-meta">Default admin login: admin / admin123</p>
+            </form>
+        </div>
+
+        <div class="auth-v2-overlay-container">
+            <div class="auth-v2-overlay">
+                <div class="auth-v2-overlay-panel auth-v2-overlay-left">
+                    <h2>Already Registered?</h2>
+                    <p>Return to the sign in panel and enter your credentials.</p>
+                    <button type="button" class="auth-v2-btn auth-v2-ghost" id="authSignIn">Sign In</button>
+                </div>
+                <div class="auth-v2-overlay-panel auth-v2-overlay-right">
+                    <h2>New Here?</h2>
+                    <p>Open account setup links for student and company onboarding.</p>
+                    <button type="button" class="auth-v2-btn auth-v2-ghost" id="authSignUp">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

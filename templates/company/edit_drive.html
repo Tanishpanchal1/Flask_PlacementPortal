@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Edit Placement Drive{% endblock %}
+{% block page_title %}Edit Placement Drive{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm mana-reveal">
+    <div class="card-body">
+        <form method="post" class="row g-3" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="col-md-6">
+                <label class="form-label">Job Title</label>
+                <input type="text" class="form-control" name="title" value="{{ drive.title }}" required maxlength="150">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Deadline</label>
+                <input type="date" class="form-control" name="deadline" value="{{ drive.deadline }}" required>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Eligibility</label>
+                <input type="text" class="form-control" name="eligibility" value="{{ drive.eligibility }}" required maxlength="255">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" rows="5" name="description" required maxlength="2000">{{ drive.description }}</textarea>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-arcane" type="submit">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

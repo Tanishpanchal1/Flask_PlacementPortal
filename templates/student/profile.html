@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Student Grimoire{% endblock %}
+{% block page_title %}Edit Student Profile{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm mana-reveal">
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data" class="row g-3" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input class="form-control" name="name" value="{{ student.name }}" required maxlength="120">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Department</label>
+                <input class="form-control" name="dept" value="{{ student.dept }}" required maxlength="120">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Phone Number</label>
+                <input class="form-control" name="number" value="{{ student.number }}" required maxlength="12">
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Upload Resume (pdf/doc/docx)</label>
+                <input class="form-control" type="file" name="resume" accept=".pdf,.doc,.docx">
+                {% if student.resume %}
+                    <p class="mt-2 mb-0">Current resume: <a href="{{ url_for('static', filename=student.resume) }}" target="_blank">Open file</a></p>
+                {% endif %}
+            </div>
+            <div class="col-12">
+                <button class="btn btn-arcane" type="submit">Save Student Profile</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

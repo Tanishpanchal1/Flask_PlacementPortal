@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Student Registry{% endblock %}
+{% block page_title %}Students{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm mana-reveal">
+    <div class="card-body">
+        <form method="get" class="row g-2 mb-3">
+            <div class="col-md-6">
+                <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Search by student name or ID">
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-arcane" type="submit">Search</button>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Phone Number</th>
+                        <th>Blacklisted</th>
+                        <th>Resume</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+
+
+                {% for student in students %}
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.dept }}</td>
+                        <td>{{student.number }}</td>
+                        <td>{{ 'Yes' if student.blacklisted else 'No' }}</td>
+                        <td>
+                            {% if student.resume %}
+                                <a href="{{ url_for('static', filename=student.resume) }}" target="_blank" class="btn btn-sm btn-outline-primary">View</a>
+                            {% else %}
+                                <span class="text-muted">Not uploaded</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="post" action="{{ url_for('admin.blacklist_runic_student', student_id=student.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-danger">{{ 'Unblacklist' if student.blacklisted else 'Blacklist' }}</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">No students found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

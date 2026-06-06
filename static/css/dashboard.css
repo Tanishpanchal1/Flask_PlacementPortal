@@ -1,0 +1,56 @@
+/* Dashboard cards + reveal animations */
+.wizard-metric-card {
+    background: linear-gradient(135deg,
+        rgba(15, 20, 25, 0.6) 0%,
+        rgba(26, 31, 46, 0.4) 100%);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(221, 132, 72, 0.2);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.wizard-metric-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--electric-border-color);
+    background: linear-gradient(135deg,
+        rgba(15, 20, 25, 0.8 ) 0%,
+        rgba(26, 31, 46, 0.6 ) 100%);
+    box-shadow:
+        0 0 25px rgba(221, 132, 72, 0.3),
+        0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.wizard-metric-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.wizard-metric-value {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 2rem;
+    margin-top: 0.5rem;
+    color: var(--electric-light-color);
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(221, 132, 72, 0.3);
+}
+
+.mana-reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.mana-reveal.mana-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+    .wizard-metric-value {
+        font-size: 1.5rem;
+    }
+}
